@@ -1,0 +1,375 @@
+.editor-component {
+  width: 100%;
+  min-height: 166px;
+  background-color: #f0f0f0;
+  margin-bottom: 10px;
+  border-radius: 8px 8px 0 0;
+}
+
+  .menu-bar {
+    display: flex;
+    background-color: #f0f0f0;
+    border-bottom: 1px solid #e9ecef;
+    padding: 6px 12px;
+    font-family: Verdana, sans-serif;
+    font-size: 10pt;
+    margin-left: 5px;
+  }
+
+  .menu-item {
+    position: relative;
+    margin-right: 16px;
+    cursor: pointer;
+    color: #212121;
+    padding-right: 20px;
+    background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6,9 12,15 18,9'%3e%3c/polyline%3e%3c/svg%3e");
+    background-repeat: no-repeat;
+    background-position: right 4px center;
+    background-size: 16px;
+  }
+
+  .dropdown {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    background: white;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    z-index: 10;
+  }
+
+  .dropdown div {
+    padding: 5px 10px;
+    cursor: pointer;
+  }
+
+  .dropdown div:hover {
+    background: #f0f0f0;
+  }
+
+  #custom-toolbar {
+    width: 900px;
+    height: 166px;
+    border: none;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .toolbar-row {
+    display: flex;
+    align-items: center;
+    padding: 8px;
+    gap: 4px;
+  }
+
+  .toolbar-row:first-child {
+    border-bottom: 1px solid #e9ecef;
+  }
+
+  /* Add dropdown arrows to select elements */
+  .toolbar-row select {
+    position: relative;
+    padding-right: 20px;
+    min-width: 140px;
+    width: auto;
+    background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6,9 12,15 18,9'%3e%3c/polyline%3e%3c/svg%3e");
+    background-repeat: no-repeat;
+    background-position: right 4px center;
+    background-size: 16px;
+    border: 1px solid #ccc;
+    border-radius: 3px;
+    padding: 4px 8px;
+    font-size: 12px;
+    cursor: pointer;
+  }
+
+  .toolbar-row select:focus {
+    outline: none;
+    border-color: #1976d2;
+  }
+
+  .editor-container {
+    border: 1px solid #e0e0e0;
+    border-radius: 4px;
+    background: white;
+    max-height: 20px;
+  }
+
+  .editor-info {
+    margin-top: 5px;
+    display: block;
+    margin-left: 10px;
+    width: 790px;
+  }
+  .editor-info .editor-svg {
+  margin-left: -16px;
+  background-color: #F3A218;
+  width: 30px;
+  padding: 3px;
+  margin-bottom: 10px;
+  
+}
+
+.editable:empty:before {
+  content: attr(data-placeholder);
+  color: #999;
+  font-style: italic;
+}
+
+/* Placeholder span styling for when Quill is detached */
+.editable .placeholder {
+  color: #999;
+  font-style: italic;
+  pointer-events: none;
+}
+
+/* Cursor styling for editable elements */
+.editable {
+  cursor: text;
+  min-height: 20px;
+  max-height: 120px; /* Smaller height */
+  height: 80px; /* Fixed height */
+  padding: 8px;
+  border: 1px solid transparent;
+  border-radius: 4px;
+  transition: border-color 0.2s ease;
+  overflow-y: auto; /* Enable vertical scrolling */
+  resize: none; /* Allow vertical resizing */
+}
+
+.editable:hover {
+  border-color: #ddd;
+}
+
+.editable:focus {
+  outline: none;
+  border-color: #1976d2;
+}
+  :global(.ql-toolbar) {
+    background: #f8f9fa !important;
+    border-bottom: 1px solid #e9ecef !important;
+    border-radius: 0 !important;
+    padding: 8px !important;
+  }
+
+  :global(.ql-container) {
+    border: none !important;
+    border-radius: 0 0 4px 4px !important;
+    min-height: 200px;
+  }
+
+  /* Remove borders when Quill is attached to editable elements */
+  .editable .ql-container {
+    border: none !important;
+    border-radius: 0 !important;
+  }
+
+  .editable .ql-editor {
+    border: none !important;
+    border-radius: 0 !important;
+    padding: 0 12px !important;
+    font-family: 'Verdana', sans-serif !important;
+    font-size: 10pt !important;
+    max-height: 20px;
+  }
+
+  /* Ensure editable elements have only bottom border */
+  .editable {
+    cursor: text;
+    min-height: 20px;
+    max-height: 120px; /* Smaller height */
+    height: 20px; /* Fixed height */
+    padding: 0 12px;
+    border: none !important;
+    border-bottom: 1px solid transparent;
+    border-radius: 0;
+    transition: border-bottom-color 0.2s ease;
+    overflow-y: auto; /* Enable vertical scrolling */
+    resize: none; /* Allow vertical resizing */
+  }
+
+  .editable:hover {
+    border-bottom-color: #ddd;
+  }
+
+  .editable:focus {
+    outline: none;
+    border-bottom-color: #1976d2;
+  }
+
+  :global(.ql-toolbar button),
+  :global(.ql-toolbar .ql-picker) {
+    margin: 0 2px !important;
+    padding: 4px 6px !important;
+  }
+
+  :global(.ql-toolbar .ql-picker) {
+    margin: 0 4px !important;
+  }
+
+  /* Custom SVG button hover effects to match standard Quill buttons */
+  :global(.ql-toolbar .ql-hr:hover),
+  :global(.ql-toolbar .ql-delete-row:hover),
+  :global(.ql-toolbar .ql-resize-col:hover) {
+    color: #06c !important;
+    background-color: #f3f3f3 !important;
+    border-radius: 3px !important;
+    border: 1px solid #ccc !important;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.1) !important;
+  }
+
+  :global(.ql-toolbar .ql-hr:hover svg),
+  :global(.ql-toolbar .ql-delete-row:hover svg),
+  :global(.ql-toolbar .ql-resize-col:hover svg) {
+    fill: #06c !important;
+  }
+
+  /* More specific selectors to ensure they work */
+  :global(.ql-toolbar button.ql-hr:hover),
+  :global(.ql-toolbar button.ql-delete-row:hover),
+  :global(.ql-toolbar button.ql-resize-col:hover) {
+    color: #06c !important;
+    background-color: #f3f3f3 !important;
+    border-radius: 3px !important;
+    border: 1px solid #ccc !important;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.1) !important;
+  }
+
+  :global(.ql-toolbar button.ql-hr:hover svg),
+  :global(.ql-toolbar button.ql-delete-row:hover svg),
+  :global(.ql-toolbar button.ql-resize-col:hover svg) {
+    fill: #06c !important;
+  }
+
+  /* Match exact Quill button hover styles */
+  :global(.ql-toolbar button.ql-hr:hover),
+  :global(.ql-toolbar button.ql-delete-row:hover),
+  :global(.ql-toolbar button.ql-resize-col:hover) {
+    color: #06c !important;
+    background-color: #f3f3f3 !important;
+    border-color: #ccc !important;
+    border-radius: 3px !important;
+  }
+
+  /* Ensure SVG fills change on hover */
+  :global(.ql-toolbar button.ql-hr:hover svg path),
+  :global(.ql-toolbar button.ql-delete-row:hover svg path),
+  :global(.ql-toolbar button.ql-resize-col:hover svg path) {
+    fill: #06c !important;
+  }
+
+  /* Direct component styles for custom buttons */
+  #custom-toolbar .ql-hr:hover,
+  #custom-toolbar .ql-delete-row:hover,
+  #custom-toolbar .ql-resize-col:hover {
+    color: #06c !important;
+    background-color: #f3f3f3 !important;
+    border-color: #ccc !important;
+    border-radius: 3px !important;
+  }
+
+  #custom-toolbar .ql-hr:hover svg,
+  #custom-toolbar .ql-delete-row:hover svg,
+  #custom-toolbar .ql-resize-col:hover svg {
+    fill: #06c !important;
+  }
+
+  #custom-toolbar .ql-hr:hover svg path,
+  #custom-toolbar .ql-delete-row:hover svg path,
+  #custom-toolbar .ql-resize-col:hover svg path {
+    fill: #06c !important;
+  }
+
+  .ql-picker.ql-lineheight .ql-picker-item[data-value=""]::before {
+    content: 'Межстроч.';
+  }
+  
+  .ql-picker.ql-lineheight .ql-picker-item[data-value="1"]::before {
+    content: 'Одинарный';
+  }
+  
+  .ql-picker.ql-lineheight .ql-picker-item[data-value="1.5"]::before {
+    content: '1.5';
+  }
+  
+  .ql-picker.ql-lineheight .ql-picker-item[data-value="2"]::before {
+    content: 'Двойной';
+  }
+
+  .ql-editor [style*="line-height: 1"] {
+    line-height: 1 !important;
+  }
+  .ql-editor [style*="line-height: 1.5"] {
+    line-height: 1.5 !important;
+  }
+  .ql-editor [style*="line-height: 2"] {
+    line-height: 2 !important;
+  }
+
+  :global(.ql-picker-label::after) {
+    content: '\25BE'; /* ▼ */
+    display: inline-block;
+    margin-left: 4px;
+    font-size: 10px;
+  }
+
+  :global(.ql-toolbar .ql-picker.ql-lineheight) {
+    width: 100px !important;
+    min-width: 100px !important;
+    max-width: 100px !important;
+    text-align: left !important;
+  }
+  
+  :global(.ql-toolbar .ql-picker.ql-lineheight .ql-picker-label),
+  :global(.ql-toolbar .ql-picker.ql-lineheight .ql-picker-item) {
+    font-size: 12px !important;
+    padding: 4px 8px !important;
+    text-align: left !important;
+  }
+  
+  :global(.ql-toolbar .ql-picker.ql-lineheight .ql-picker-options) {
+    width: 100px !important;
+    min-width: 100px !important;
+    max-width: 100px !important;
+    text-align: left !important;
+  }
+
+  :global(.ql-picker.ql-header .ql-picker-options) {
+  border-radius: 6px !important;
+  background: #fff !important;
+  border: 1px solid #ccc !important;
+}
+
+:global(.ql-font-sans-serif) {
+    font-family: 'Sans Serif', sans-serif !important;
+  }
+  
+  :global(.ql-font-serif) {
+    font-family: 'Serif', serif !important;
+  }
+  
+  :global(.ql-font-monospace) {
+    font-family: monospace !important;
+  }
+  
+  :global(.ql-font-verdana) {
+    font-family: Verdana, sans-serif !important;
+  }
+  
+  /* Size picker labels */
+  .ql-picker.ql-size .ql-picker-item[data-value="normal"]::before {
+    content: '10пт';
+  }
+  
+  .ql-picker.ql-size .ql-picker-item[data-value="small"]::before {
+    content: 'Маленький';
+  }
+  
+  .ql-picker.ql-size .ql-picker-item[data-value="large"]::before {
+    content: 'Большой';
+  }
+  
+  .ql-picker.ql-size .ql-picker-item[data-value="huge"]::before {
+    content: 'Огромный';
+  }
+  

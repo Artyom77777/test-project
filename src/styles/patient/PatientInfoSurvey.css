@@ -1,0 +1,191 @@
+.patient-info-survey {
+
+  border-radius: 4px;
+  padding: 16px;
+}
+
+.patient-info-container {
+  /* width: 900px;
+  height: 700px; */
+  border-radius: 0 0 4px 4px;
+}
+
+.patient-info-container + .section {
+  width: 868px;
+  height: 72px;
+  margin-bottom: 16px;
+}
+
+.patient-info-container + .section + .section {
+  width: 868px;
+  height: 72px;
+  margin-bottom: 16px;
+}
+
+.patient-info-container + .section + .section + .section {
+  width: 868px;
+  height: 72px;
+  margin-bottom: 16px;
+}
+
+.patient-info-section {
+  width: 868px;
+  height: 144px;
+  font-size: 14px;
+  font-weight: 400;
+  font-style: italic;
+}
+
+.patient-info-section .info-grid {
+  gap: 24px;
+}
+
+.patient-info-section .section-title {
+  font-weight: 600;
+  font-style: normal;
+}
+
+
+
+.patient-info-survey .section {
+  margin-bottom: 16px;
+  width: 868px;
+}
+
+.patient-info-survey .section-title {
+  font-size: 14px;
+  font-weight: 600;
+  color: #333;
+  margin-bottom: 16px;
+  padding-top: 16px;
+  border-top: 1px solid #e0e0e0;
+}
+
+
+
+
+.info-grid {
+  display: grid;
+  gap: 8px;
+}
+
+.info-item {
+  display: flex;
+  gap: 8px;
+}
+
+.label {
+  font-weight: 500;
+  color: #666;
+  min-width: 120px;
+  font-size: 14px;
+}
+
+.value {
+  color: #333;
+  font-size: 14px;
+  font-weight: normal;
+}
+
+.field-group {
+  margin-bottom: 16px;
+}
+
+.field-label {
+  display: block;
+  font-weight: 400;
+  color: #666;
+  margin-bottom: 6px;
+  font-size: 14px;
+  font-style: italic;
+}
+
+.examination-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.examination-row .field-label {
+  margin-bottom: -5px;
+  white-space: nowrap;
+}
+
+.input-line {
+  height: 20px;
+  border-bottom: 1px solid #ccc;
+  margin-top: 4px;
+  width: 868px;
+}
+
+.examination-grid {
+  display: flex;
+  gap: 4px;
+  flex-wrap: nowrap;
+  margin-top: 8px;
+  align-items: center;
+  width: 868px;
+  justify-content: flex-start;
+  overflow-x: hidden;
+}
+
+.exam-item {
+  display: flex;
+  align-items: center;
+  gap: 1px;
+  flex-shrink: 0;
+  min-width: 0;
+}
+
+.exam-label {
+  font-size: 14px;
+  color: #666;
+  white-space: nowrap;
+  font-weight: 400;
+  font-style: italic;
+}
+
+.exam-input-line {
+  width: 40px;
+  height: 20px;
+  border-bottom: 1px solid #ccc;
+}
+
+.exam-text-area {
+  width: 100px;
+  min-height: 20px;
+  max-height: 20px;
+  padding: 4px 6px;
+  border: 1px solid #e0e0e0;
+  border-radius: 4px;
+  background: #f8f9fa;
+  position: relative;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+}
+
+.text-area {
+  width: 100%;
+  min-height: 20px;
+  max-height: 40px;
+  padding: 0 12px;
+  border: 1px solid #e0e0e0;
+  border-radius: 4px;
+  background: #f8f9fa;
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  overflow: hidden;
+}
+
+.placeholder {
+  color: #999;
+  font-size: 14px;
+  font-style: normal;
+} 
+
+.section.patient-info-section.info {
+  margin-top: -28px;
+  border-top: none;
+}
