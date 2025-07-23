@@ -1,0 +1,102 @@
+.footer-actions {
+    padding-top: 20px;
+  }
+  
+  .action-links {
+    display: flex;
+    gap: 24px;
+    margin-bottom: 20px;
+  }
+  
+  .action-link {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: white;
+    border: 1px solid #D0D5DD;
+    color: #1976d2;
+    font-size: 14px;
+    cursor: pointer;
+    padding: 8px 12px;
+    transition: all 0.2s;
+    border-radius: 8px;
+    font-weight: 500;
+  }
+  
+  .action-link:hover {
+    color: #1565c0;
+    background-color: #f8f9fa;
+    border-color: #b0b7c3;
+  }
+
+  /* Specific widths for each action button */
+  .action-link:nth-child(1) {
+    width: 234px;
+    height: 36px;
+  }
+
+  .action-link:nth-child(2) {
+    width: 188px;
+    height: 36px;
+  }
+
+  .action-link:nth-child(3) {
+    width: 247px;
+    height: 36px;
+  }
+  
+  .action-icon {
+    width: 16px;
+    height: 16px;
+  }
+  
+  .primary-actions {
+    display: flex;
+    gap: 12px;
+    
+  }
+  
+  .primary-button {
+    padding: 12px 24px;
+    border-radius: 4px;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s;
+    border: none;
+  }
+  
+  .save-button {
+    background-color: #1671D9;
+    color: white;
+    width: 188px;
+    height: 37px;
+    border-radius: 8px;
+    padding: 8px 16px;
+    gap: 10px;
+  }
+  
+  .save-button:hover {
+    background-color: #1565c0;
+  }
+  
+  .draft-button {
+    background-color: #667185;
+    color: white;
+    width: 205px;
+    height: 36px;
+    padding: 8px 16px;
+    gap: 10px;
+    border-radius: 8px;
+  }
+  
+  .draft-button:hover {
+    background-color: #5a6474;
+  }
+
+.footer-divider {
+  width: 1444px;
+  height: 1px;
+  background: #D0D5DD;
+  margin: 15px 0 22px 0;
+}
