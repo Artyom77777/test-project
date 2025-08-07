@@ -26,6 +26,19 @@
     background-repeat: no-repeat;
     background-position: right 4px center;
     background-size: 16px;
+    border: none;
+    background-color: transparent;
+    font-family: Verdana, sans-serif;
+    font-size: 10pt;
+  }
+
+  .menu-item:hover {
+    background-color: #e0e0e0;
+  }
+
+  .menu-item:focus {
+    outline: 2px solid #1976d2;
+    outline-offset: 2px;
   }
 
   .dropdown {
@@ -36,15 +49,29 @@
     border: 1px solid #ccc;
     border-radius: 4px;
     z-index: 10;
+    min-width: 150px;
   }
 
-  .dropdown div {
-    padding: 5px 10px;
+  .dropdown-item {
+    display: block;
+    width: 100%;
+    padding: 8px 12px;
+    border: none;
+    background: transparent;
+    text-align: left;
     cursor: pointer;
+    font-family: Verdana, sans-serif;
+    font-size: 10pt;
+    color: #212121;
   }
 
-  .dropdown div:hover {
+  .dropdown-item:hover {
     background: #f0f0f0;
+  }
+
+  .dropdown-item:focus {
+    outline: 2px solid #1976d2;
+    outline-offset: -2px;
   }
 
   #custom-toolbar {
@@ -60,13 +87,14 @@
     align-items: center;
     padding: 8px;
     gap: 4px;
+    flex-wrap: wrap;
   }
 
   .toolbar-row:first-child {
     border-bottom: 1px solid #e9ecef;
   }
 
-  /* Add dropdown arrows to select elements */
+  /* Добавить стрелки выпадающего списка к элементам select */
   .toolbar-row select {
     position: relative;
     padding-right: 20px;
@@ -88,6 +116,168 @@
     border-color: #1976d2;
   }
 
+  /* Стили кнопок */
+  .toolbar-row button {
+    margin: 0 2px !important;
+    padding: 4px 6px !important;
+    border: 1px solid transparent;
+    border-radius: 3px;
+    background: transparent;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    width: 28px;
+    height: 28px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    font-family: 'Verdana', sans-serif;
+    color: #212121;
+    font-size: 12px;
+  }
+
+  /* Иконки кнопок по умолчанию с использованием CSS псевдоэлементов */
+  .toolbar-row button.format-bold::before { content: 'B'; font-weight: bold; font-size: 14px; color: #212121; }
+  .toolbar-row button.format-italic::before { content: 'I'; font-style: italic; font-size: 14px; color: #212121; }
+  .toolbar-row button.format-underline::before { content: 'U'; text-decoration: underline; font-size: 14px; color: #212121; }
+  .toolbar-row button.format-strike::before { content: 'S'; text-decoration: line-through; font-size: 14px; color: #212121; }
+  .toolbar-row button.format-list[value="bullet"]::before { content: '•'; font-size: 16px; font-weight: bold; color: #212121; }
+  .toolbar-row button.format-list[value="ordered"]::before { content: '1.'; font-size: 14px; font-weight: bold; color: #212121; }
+  .toolbar-row button.format-indent[value="+1"]::before { content: '→'; font-size: 16px; font-weight: bold; color: #212121; }
+  .toolbar-row button.format-indent[value="-1"]::before { content: '←'; font-size: 16px; font-weight: bold; color: #212121; }
+  .toolbar-row button.format-script[value="sub"]::before { content: '₂'; font-size: 12px; color: #212121; }
+  .toolbar-row button.format-script[value="super"]::before { content: '²'; font-size: 12px; color: #212121; }
+  .toolbar-row button.format-clean::before { content: 'A'; font-size: 14px; font-weight: bold; color: #212121; }
+  .toolbar-row button.format-image::before { content: '📷'; font-size: 14px; }
+
+  /* Пользовательские SVG кнопки - обеспечить их видимость */
+  .toolbar-row button.format-hr svg,
+  .toolbar-row button.format-delete-row svg,
+  .toolbar-row button.format-resize-col svg,
+  .toolbar-row button.format-align svg {
+    width: 16px;
+    height: 16px;
+    display: block;
+  }
+
+  /* Состояния наведения кнопок */
+  .toolbar-row button:hover {
+    color: #06c !important;
+    background-color: #f3f3f3 !important;
+    border-color: #ccc !important;
+    border-radius: 3px !important;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.1) !important;
+  }
+
+  .toolbar-row button:hover::before {
+    color: #06c !important;
+  }
+
+  .toolbar-row button:hover svg,
+  .toolbar-row button:hover svg path {
+    fill: #06c !important;
+  }
+
+  /* Активные состояния кнопок - Улучшены для лучшей видимости */
+  .toolbar-row button.format-active {
+    background-color: #1976d2 !important;
+    border-color: #1976d2 !important;
+    color: white !important;
+    box-shadow: 0 2px 4px rgba(25, 118, 210, 0.3) !important;
+    transform: translateY(-1px) !important;
+  }
+
+  .toolbar-row button.format-active::before {
+    color: white !important;
+  }
+
+  .toolbar-row button.format-active svg,
+  .toolbar-row button.format-active svg path {
+    fill: white !important;
+  }
+
+  /* Специфические активные состояния для различных типов кнопок */
+  .toolbar-row button.format-bold.format-active::before {
+    color: white !important;
+    font-weight: bold !important;
+  }
+
+  .toolbar-row button.format-italic.format-active::before {
+    color: white !important;
+    font-style: italic !important;
+  }
+
+  .toolbar-row button.format-underline.format-active::before {
+    color: white !important;
+    text-decoration: underline !important;
+  }
+
+  .toolbar-row button.format-strike.format-active::before {
+    color: white !important;
+    text-decoration: line-through !important;
+  }
+
+  /* Активные состояния для кнопок списков */
+  .toolbar-row button.format-list[value="bullet"].format-active::before {
+    color: white !important;
+  }
+
+  .toolbar-row button.format-list[value="ordered"].format-active::before {
+    color: white !important;
+  }
+
+  /* Активные состояния для кнопок отступов */
+  .toolbar-row button.format-indent[value="+1"].format-active::before {
+    color: white !important;
+  }
+
+  .toolbar-row button.format-indent[value="-1"].format-active::before {
+    color: white !important;
+  }
+
+  /* Активные состояния для кнопок индексов */
+  .toolbar-row button.format-script[value="sub"].format-active::before {
+    color: white !important;
+  }
+
+  .toolbar-row button.format-script[value="super"].format-active::before {
+    color: white !important;
+  }
+
+  /* Активное состояние для кнопки очистки */
+  .toolbar-row button.format-clean.format-active::before {
+    color: white !important;
+  }
+
+  /* Активное состояние для кнопки изображения */
+  .toolbar-row button.format-image.format-active::before {
+    color: white !important;
+  }
+
+  /* Активное состояние для кнопки горизонтальной линии */
+  .toolbar-row button.format-hr.format-active svg,
+  .toolbar-row button.format-hr.format-active svg path {
+    fill: white !important;
+  }
+
+  /* Активное состояние для кнопки удаления строки */
+  .toolbar-row button.format-delete-row.format-active svg,
+  .toolbar-row button.format-delete-row.format-active svg path {
+    fill: white !important;
+  }
+
+  /* Активное состояние для кнопки изменения размера столбца */
+  .toolbar-row button.format-resize-col.format-active svg,
+  .toolbar-row button.format-resize-col.format-active svg path {
+    fill: white !important;
+  }
+
+  /* Активное состояние для кнопок выравнивания */
+  .toolbar-row button.format-align.format-active svg,
+  .toolbar-row button.format-align.format-active svg path {
+    fill: white !important;
+  }
+
   .editor-container {
     border: 1px solid #e0e0e0;
     border-radius: 4px;
@@ -102,7 +292,7 @@
     width: 790px;
   }
   .editor-info .editor-svg {
-  margin-left: -16px;
+  margin-left: -10px;
   background-color: #F3A218;
   width: 30px;
   padding: 3px;
@@ -116,260 +306,311 @@
   font-style: italic;
 }
 
-/* Placeholder span styling for when Quill is detached */
+/* Стили для span-заполнителя, когда редактор отключен */
 .editable .placeholder {
   color: #999;
   font-style: italic;
   pointer-events: none;
 }
 
-/* Cursor styling for editable elements */
+/* Стили курсора для редактируемых элементов */
 .editable {
   cursor: text;
   min-height: 20px;
-  max-height: 120px; /* Smaller height */
-  height: 80px; /* Fixed height */
+  max-height: 500px; /* Увеличено с 200px до 500px */
+  height: auto; /* Изменено с фиксированных 80px на auto */
   padding: 8px;
-  border: 1px solid transparent;
+  border: none;
   border-radius: 4px;
   transition: border-color 0.2s ease;
-  overflow-y: auto; /* Enable vertical scrolling */
-  resize: none; /* Allow vertical resizing */
+  overflow-y: auto; /* Включить вертикальную прокрутку */
+  resize: none; /* Разрешить вертикальное изменение размера */
+}
+
+/* Специфические стили для элементов text-area перед тем, как они становятся contenteditable */
+.text-area.editable {
+  border: none !important;
+  height: 20px;
 }
 
 .editable:hover {
-  border-color: #ddd;
+  border: 1px solid #ddd;
 }
 
 .editable:focus {
   outline: none;
-  border-color: #1976d2;
+  border: 1px solid #1976d2;
 }
-  :global(.ql-toolbar) {
-    background: #f8f9fa !important;
-    border-bottom: 1px solid #e9ecef !important;
-    border-radius: 0 !important;
-    padding: 8px !important;
-  }
 
-  :global(.ql-container) {
-    border: none !important;
-    border-radius: 0 0 4px 4px !important;
-    min-height: 200px;
-  }
+/* АКТИВНОЕ СОСТОЯНИЕ - Визуальная обратная связь для выбранного/активного редактируемого элемента */
+.text-area.editable.editor-active {
+  border: 1px solid #333333 !important;
+}
 
-  /* Remove borders when Quill is attached to editable elements */
-  .editable .ql-container {
-    border: none !important;
-    border-radius: 0 !important;
-  }
+/* Стили редактора contenteditable для различных типов элементов */
+.text-area.editable[contenteditable="true"] {
+  cursor: text;
+  min-height: 20px;
+  max-height: 500px; /* Увеличено с 200px до 500px */
+  height: auto; /* Изменено с фиксированных 20px на auto */
+  padding: 0 12px;
+  border: 1px solid #333333 !important; /* ВСЕГДА показывать границу, когда contenteditable=true */
+  border-radius: 4px;
+  transition: border-color 0.2s ease;
+  overflow-y: auto;
+  overflow-x: auto;
+  resize: none;
+  font-size: 10pt;
+  line-height: 1.4;
+}
 
-  .editable .ql-editor {
-    border: none !important;
-    border-radius: 0 !important;
-    padding: 0 12px !important;
-    font-family: 'Verdana', sans-serif !important;
-    font-size: 10pt !important;
-    max-height: 20px;
-  }
+.text-area.editable[contenteditable="true"]:hover {
+  border: 1px solid #333333 !important;
+}
 
-  /* Ensure editable elements have only bottom border */
-  .editable {
-    cursor: text;
-    min-height: 20px;
-    max-height: 120px; /* Smaller height */
-    height: 20px; /* Fixed height */
-    padding: 0 12px;
-    border: none !important;
-    border-bottom: 1px solid transparent;
-    border-radius: 0;
-    transition: border-bottom-color 0.2s ease;
-    overflow-y: auto; /* Enable vertical scrolling */
-    resize: none; /* Allow vertical resizing */
-  }
+.text-area.editable[contenteditable="true"]:focus {
+  outline: none;
+  border: 1px solid #333333 !important;
+}
 
-  .editable:hover {
-    border-bottom-color: #ddd;
-  }
+/* АКТИВНОЕ СОСТОЯНИЕ - Когда поле имеет содержимое и не является contenteditable (остается точно таким, каким было при редактировании) */
+.text-area.editable[contenteditable="false"].editor-active {
+  /* Сохранить точно такие же стили, как при contenteditable="true" */
+  cursor: pointer !important;
+  min-height: 20px !important;
+  max-height: 500px !important;
+  padding: 0 12px !important;
+  background-color: white !important;
+  display: block !important;
+  visibility: visible !important;
+  height: auto !important;
+  overflow-y: auto !important;
+  overflow-x: auto !important;
+  border: 1px solid #333333 !important;
+  border-radius: 4px !important;
+  font-size: 10pt !important;
+  line-height: 1.4 !important;
+}
 
-  .editable:focus {
-    outline: none;
-    border-bottom-color: #1976d2;
-  }
-
-  :global(.ql-toolbar button),
-  :global(.ql-toolbar .ql-picker) {
-    margin: 0 2px !important;
-    padding: 4px 6px !important;
-  }
-
-  :global(.ql-toolbar .ql-picker) {
-    margin: 0 4px !important;
-  }
-
-  /* Custom SVG button hover effects to match standard Quill buttons */
-  :global(.ql-toolbar .ql-hr:hover),
-  :global(.ql-toolbar .ql-delete-row:hover),
-  :global(.ql-toolbar .ql-resize-col:hover) {
-    color: #06c !important;
-    background-color: #f3f3f3 !important;
-    border-radius: 3px !important;
-    border: 1px solid #ccc !important;
-    box-shadow: 0 1px 3px rgba(0,0,0,0.1) !important;
-  }
-
-  :global(.ql-toolbar .ql-hr:hover svg),
-  :global(.ql-toolbar .ql-delete-row:hover svg),
-  :global(.ql-toolbar .ql-resize-col:hover svg) {
-    fill: #06c !important;
-  }
-
-  /* More specific selectors to ensure they work */
-  :global(.ql-toolbar button.ql-hr:hover),
-  :global(.ql-toolbar button.ql-delete-row:hover),
-  :global(.ql-toolbar button.ql-resize-col:hover) {
-    color: #06c !important;
-    background-color: #f3f3f3 !important;
-    border-radius: 3px !important;
-    border: 1px solid #ccc !important;
-    box-shadow: 0 1px 3px rgba(0,0,0,0.1) !important;
-  }
-
-  :global(.ql-toolbar button.ql-hr:hover svg),
-  :global(.ql-toolbar button.ql-delete-row:hover svg),
-  :global(.ql-toolbar button.ql-resize-col:hover svg) {
-    fill: #06c !important;
-  }
-
-  /* Match exact Quill button hover styles */
-  :global(.ql-toolbar button.ql-hr:hover),
-  :global(.ql-toolbar button.ql-delete-row:hover),
-  :global(.ql-toolbar button.ql-resize-col:hover) {
-    color: #06c !important;
-    background-color: #f3f3f3 !important;
-    border-color: #ccc !important;
-    border-radius: 3px !important;
-  }
-
-  /* Ensure SVG fills change on hover */
-  :global(.ql-toolbar button.ql-hr:hover svg path),
-  :global(.ql-toolbar button.ql-delete-row:hover svg path),
-  :global(.ql-toolbar button.ql-resize-col:hover svg path) {
-    fill: #06c !important;
-  }
-
-  /* Direct component styles for custom buttons */
-  #custom-toolbar .ql-hr:hover,
-  #custom-toolbar .ql-delete-row:hover,
-  #custom-toolbar .ql-resize-col:hover {
-    color: #06c !important;
-    background-color: #f3f3f3 !important;
-    border-color: #ccc !important;
-    border-radius: 3px !important;
-  }
-
-  #custom-toolbar .ql-hr:hover svg,
-  #custom-toolbar .ql-delete-row:hover svg,
-  #custom-toolbar .ql-resize-col:hover svg {
-    fill: #06c !important;
-  }
-
-  #custom-toolbar .ql-hr:hover svg path,
-  #custom-toolbar .ql-delete-row:hover svg path,
-  #custom-toolbar .ql-resize-col:hover svg path {
-    fill: #06c !important;
-  }
-
-  .ql-picker.ql-lineheight .ql-picker-item[data-value=""]::before {
-    content: 'Межстроч.';
-  }
-  
-  .ql-picker.ql-lineheight .ql-picker-item[data-value="1"]::before {
-    content: 'Одинарный';
-  }
-  
-  .ql-picker.ql-lineheight .ql-picker-item[data-value="1.5"]::before {
-    content: '1.5';
-  }
-  
-  .ql-picker.ql-lineheight .ql-picker-item[data-value="2"]::before {
-    content: 'Двойной';
-  }
-
-  .ql-editor [style*="line-height: 1"] {
-    line-height: 1 !important;
-  }
-  .ql-editor [style*="line-height: 1.5"] {
-    line-height: 1.5 !important;
-  }
-  .ql-editor [style*="line-height: 2"] {
-    line-height: 2 !important;
-  }
-
-  :global(.ql-picker-label::after) {
-    content: '\25BE'; /* ▼ */
-    display: inline-block;
-    margin-left: 4px;
-    font-size: 10px;
-  }
-
-  :global(.ql-toolbar .ql-picker.ql-lineheight) {
-    width: 100px !important;
-    min-width: 100px !important;
-    max-width: 100px !important;
-    text-align: left !important;
-  }
-  
-  :global(.ql-toolbar .ql-picker.ql-lineheight .ql-picker-label),
-  :global(.ql-toolbar .ql-picker.ql-lineheight .ql-picker-item) {
-    font-size: 12px !important;
-    padding: 4px 8px !important;
-    text-align: left !important;
-  }
-  
-  :global(.ql-toolbar .ql-picker.ql-lineheight .ql-picker-options) {
-    width: 100px !important;
-    min-width: 100px !important;
-    max-width: 100px !important;
-    text-align: left !important;
-  }
-
-  :global(.ql-picker.ql-header .ql-picker-options) {
-  border-radius: 6px !important;
-  background: #fff !important;
+/* Обеспечить видимость таблиц */
+.text-area.editable[contenteditable="false"].editor-active table {
+  display: table !important;
+  width: 100% !important;
+  border-collapse: collapse !important;
+  margin: 10px 0 !important;
   border: 1px solid #ccc !important;
+  visibility: visible !important;
+  opacity: 1 !important;
 }
 
-:global(.ql-font-sans-serif) {
-    font-family: 'Sans Serif', sans-serif !important;
-  }
-  
-  :global(.ql-font-serif) {
-    font-family: 'Serif', serif !important;
-  }
-  
-  :global(.ql-font-monospace) {
-    font-family: monospace !important;
-  }
-  
-  :global(.ql-font-verdana) {
-    font-family: Verdana, sans-serif !important;
-  }
-  
-  /* Size picker labels */
-  .ql-picker.ql-size .ql-picker-item[data-value="normal"]::before {
-    content: '10пт';
-  }
-  
-  .ql-picker.ql-size .ql-picker-item[data-value="small"]::before {
-    content: 'Маленький';
-  }
-  
-  .ql-picker.ql-size .ql-picker-item[data-value="large"]::before {
-    content: 'Большой';
-  }
-  
-  .ql-picker.ql-size .ql-picker-item[data-value="huge"]::before {
-    content: 'Огромный';
-  }
+.text-area.editable[contenteditable="false"].editor-active table td {
+  border: 1px solid #ccc !important;
+  padding: 8px !important;
+  min-width: 50px !important;
+  vertical-align: top !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+}
+
+/* Принудительная видимость для всего содержимого в активных элементах */
+.text-area.editable[contenteditable="false"].editor-active * {
+  visibility: visible !important;
+  opacity: 1 !important;
+}
+
+/* НЕАКТИВНОЕ СОСТОЯНИЕ - Когда поле теряет фокус и пустое (возврат к стилю заполнителя) */
+.text-area.editable[contenteditable="false"]:not(.editor-active) {
+  border: none !important;
+  background-color: transparent;
+  height: 20px !important;
+}
+
+.exam-text-area.editable[contenteditable="true"] {
+  border: 1px solid #333333 !important; /* ВСЕГДА показывать границу, когда contenteditable=true */
+}
+
+.exam-text-area.editable[contenteditable="true"]:hover {
+  border: 1px solid #333333 !important;
+}
+
+.exam-text-area.editable[contenteditable="true"]:not(:empty):hover {
+  border: 2px solid #1976d2 !important;
+  background-color: #f8f9fa;
+}
+
+.exam-text-area.editable[contenteditable="true"]:focus {
+  outline: none;
+  border: none !important;
+}
+
+.exam-input-line.editable[contenteditable="true"] {
+  cursor: text;
+  min-height: 20px;
+  max-height: 500px;
+  height: auto;
+  padding: 0 12px;
+  border: 1px solid #333333 !important;
+  border-radius: 4px;
+  transition: border-color 0.2s ease;
+  overflow-y: auto;
+  overflow-x: auto;
+  resize: none;
+  font-size: 10pt;
+  line-height: 1.4;
+}
+
+.exam-input-line.editable[contenteditable="true"]:focus {
+  outline: none;
+  border: 1px solid #333333 !important;
+}
+
+/* Стили селектора межстрочного интервала */
+.ql-picker.ql-lineheight .ql-picker-item[data-value=""]::before {
+  content: 'Межстроч.';
+}
+
+.ql-picker.ql-lineheight .ql-picker-item[data-value="1"]::before {
+  content: 'Одинарный';
+}
+
+.ql-picker.ql-lineheight .ql-picker-item[data-value="1.5"]::before {
+  content: '1.5';
+}
+
+.ql-picker.ql-lineheight .ql-picker-item[data-value="2"]::before {
+  content: 'Двойной';
+}
+
+/* Стили семейств шрифтов */
+.ql-font-sans-serif {
+  font-family: 'Sans Serif', sans-serif !important;
+}
+
+.ql-font-serif {
+  font-family: 'Serif', serif !important;
+}
+
+.ql-font-monospace {
+  font-family: monospace !important;
+}
+
+.ql-font-verdana {
+  font-family: Verdana, sans-serif !important;
+}
+
+/* Метки селектора размера */
+.ql-picker.ql-size .ql-picker-item[data-value="normal"]::before {
+  content: '10пт';
+}
+
+.ql-picker.ql-size .ql-picker-item[data-value="small"]::before {
+  content: 'Маленький';
+}
+
+.ql-picker.ql-size .ql-picker-item[data-value="large"]::before {
+  content: 'Большой';
+}
+
+.ql-picker.ql-size .ql-picker-item[data-value="huge"]::before {
+  content: '24px';
+}
+
+/* Исправить проблемы позиционирования списков - обеспечить видимость и правильное позиционирование списков */
+.editable ul,
+.editable ol {
+  margin: 0;
+  padding: 0;
+  padding-left: 20px; /* Уменьшено с стандартного отступа браузера */
+  list-style-position: outside;
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.editable li {
+  margin: 0;
+  padding: 0;
+  padding-left: 5px; /* Небольшой отступ для элементов списка */
+  display: list-item;
+  position: relative;
+  left: 0; /* Обеспечить отсутствие отрицательного позиционирования */
+  min-width: 0; /* Позволить содержимому определять ширину */
+  word-wrap: break-word;
+  overflow-wrap: break-word;
+}
+
+/* Обеспечить видимость маркеров списка */
+.editable ul li {
+  list-style-type: disc;
+}
+
+.editable ol li {
+  list-style-type: decimal;
+}
+
+/* Исправление для вложенных списков */
+.editable ul ul,
+.editable ol ol,
+.editable ul ol,
+.editable ol ul {
+  margin: 0;
+  padding-left: 20px;
+}
+
+/* Обеспечить отсутствие переполнения содержимого списка */
+.editable li * {
+  max-width: 100%;
+  word-wrap: break-word;
+  overflow-wrap: break-word;
+}
+
+/* Исправление для элементов списка с длинным содержимым */
+.editable li {
+  white-space: normal;
+  overflow: visible;
+}
+
+/* Стили для контейнера изображений */
+.image-container {
+  position: relative;
+  display: inline-block;
+  margin: 10px 0;
+  max-width: 100%;
+}
+
+.image-container img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* Стили для кнопки удаления изображения */
+.image-delete-btn {
+  position: absolute;
+  top: -8px;
+  right: -8px;
+  width: 20px;
+  height: 20px;
+  background: #ff4444;
+  color: white;
+  border: none;
+  border-radius: 50%;
+  cursor: pointer;
+  font-size: 12px;
+  font-weight: bold;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 0.2s ease;
+}
+
+.image-delete-btn:hover {
+  background: #ff0000;
+}
+
+.image-delete-btn:focus {
+  outline: 2px solid #1976d2;
+  outline-offset: 2px;
+}
   

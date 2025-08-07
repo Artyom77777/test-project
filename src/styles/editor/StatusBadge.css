@@ -32,7 +32,7 @@ border-radius: 6px;
 content: "";
 position: absolute;
 top: 50%;
-left: -8px; /* how far to the left */
+left: -8px; /* насколько далеко влево */
 transform: translateY(-50%);
 width: 0;
 height: 0;

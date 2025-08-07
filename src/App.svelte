@@ -17,8 +17,10 @@
           <EditorComponent />
           <PatientInfoSurvey />
         </div>
-        <div class="diagnosis-footer-section">
+        <div class="diagnosis-section-div">
           <DiagnosisSection />
+        </div>
+        <div class="footer-section">
           <FooterActions />
         </div>
       </div>
@@ -29,3 +31,7 @@
     </aside>
   </div>
 </main>
+
+<style>
+  
+</style>

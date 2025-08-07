@@ -31,7 +31,18 @@
   
   function addToProtocol() {
     if (diagnosisInput.trim()) {
-      $protocolData = { ...$protocolData, diagnosis: diagnosisInput };
+      // Добавить в массив диагнозов
+      const newDiagnosis = {
+        name: diagnosisInput,
+        code: 'K29.7',
+        type: 'main'
+      };
+      
+      $protocolData = {
+        ...$protocolData,
+        diagnoses: [...($protocolData.diagnoses || []), newDiagnosis]
+      };
+      
       diagnosisInput = '';
       showDropdown = false;
     }

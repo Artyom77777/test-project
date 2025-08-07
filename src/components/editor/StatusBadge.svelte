@@ -2,6 +2,7 @@
   import { protocolStatus } from '../../stores/editorStore.js';
   import '../../styles/editor/StatusBadge.css';
 
+  // Определить текст статуса на основе состояния протокола
   $: statusText = $protocolStatus === 'pending' ? 'Протокол ожидается' : 
                   $protocolStatus === 'draft' ? 'Черновик' : 'Сохранен';
 </script>

@@ -1,8 +1,7 @@
 <script>
   import '../../styles/patient/PatientSurveySidebar.css';
-  function conductPatientSurvey() {
-    // TODO: Реализовать опрос пациента с помощью встроенного помощника
-    console.log('Проведение опроса пациента с помощью встроенного помощника...');
+  function conductSurvey() {
+    // Провести опрос пациента с помощью встроенного помощника
   }
 </script>
 
@@ -12,7 +11,7 @@
       Провести опрос пациента со встроенным помощником
     </p>
   </div>
-  <button class="survey-button" on:click={conductPatientSurvey}>
+  <button class="survey-button" on:click={conductSurvey}>
       Опросить пациента
     </button>
 </div>

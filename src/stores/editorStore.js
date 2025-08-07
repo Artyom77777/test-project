@@ -27,7 +27,7 @@ export const protocolData = writable({
   preliminaryConclusion: '',
   recommendations: '',
   prescribedTreatment: '',
-  diagnosis: ''
+  diagnoses: []
 });
 
 // Статус протокола (черновик, сохранён, ожидается)

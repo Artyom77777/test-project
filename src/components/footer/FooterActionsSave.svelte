@@ -2,11 +2,11 @@
   import { protocolStatus } from '../../stores/editorStore.js';
   import '../../styles/footer/FooterActions.css';
   function saveProtocol() {
-    console.log('Сохранение протокола...');
+    // Сохранить протокол
     protocolStatus.set('saved');
   }
   function saveAsDraft() {
-    console.log('Сохранение как черновик...');
+    // Сохранить как черновик
     protocolStatus.set('draft');
   }
 </script>

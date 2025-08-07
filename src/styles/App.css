@@ -21,7 +21,7 @@
     flex-direction: row;
     gap: 16px;
     max-width: 1492px;
-    max-height: 1331px;
+    min-height: 1331px;
     margin: 32px auto 0 auto;
     background: white;
     align-items: flex-start;
@@ -29,7 +29,7 @@
 
   .protocol-content {
     width: 1444px;
-    height: 1167px;
+    min-height: 1167px;
     background: #fff;
     border-radius: 8px;
   }
@@ -37,25 +37,25 @@
     flex: 1 1 0%;
     background: #fff;
     width: 1492px;
-    height: 1331px;
+    min-height: 1331px;
     border-radius: 8px;
     padding: 16px 0px 16px 24px;
     min-width: 0;
   }
 
   .main-content-wrapper {
-    height: 1167px;
+    min-height: 1167px;
   }
 
   .content-section {
-    height: 100%px;
+    min-height: 900px;
     border-radius: 8px;
     border: 1px solid #e0e0e0;
     /* margin-bottom: 120px; */
 
   }
 
-  .diagnosis-footer-section {
+  .diagnosis-section-div {
     margin-top: 16px;
     border: 1px solid #e0e0e0;
     border-radius: 8px;

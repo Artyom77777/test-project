@@ -30,7 +30,7 @@
 
 .patient-info-section {
   width: 868px;
-  height: 144px;
+  min-height: 144px;
   font-size: 14px;
   font-weight: 400;
   font-style: italic;
@@ -56,8 +56,8 @@
   font-size: 14px;
   font-weight: 600;
   color: #333;
-  margin-bottom: 16px;
-  padding-top: 16px;
+  margin-bottom: 12px;
+  padding-top: 12px;
   border-top: 1px solid #e0e0e0;
 }
 
@@ -88,16 +88,21 @@
 }
 
 .field-group {
-  margin-bottom: 16px;
+  margin-bottom: 12px;
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
 }
 
 .field-label {
-  display: block;
+  display: inline-block;
   font-weight: 400;
   color: #666;
   margin-bottom: 6px;
   font-size: 14px;
   font-style: italic;
+  white-space: nowrap;
+  flex-shrink: 0;
 }
 
 .examination-row {
@@ -107,7 +112,7 @@
 }
 
 .examination-row .field-label {
-  margin-bottom: -5px;
+  /* margin-bottom: -5px; */
   white-space: nowrap;
 }
 
@@ -120,11 +125,11 @@
 
 .examination-grid {
   display: flex;
-  gap: 4px;
+  /* gap: 8px; */
   flex-wrap: nowrap;
-  margin-top: 8px;
+  /* margin-top: 8px; */
   align-items: center;
-  width: 868px;
+  width: 100%;
   justify-content: flex-start;
   overflow-x: hidden;
 }
@@ -132,7 +137,7 @@
 .exam-item {
   display: flex;
   align-items: center;
-  gap: 1px;
+  gap: 4px;
   flex-shrink: 0;
   min-width: 0;
 }
@@ -146,19 +151,26 @@
 }
 
 .exam-input-line {
-  width: 40px;
+  width: 60px;
   height: 20px;
   border-bottom: 1px solid #ccc;
+  padding: 2px 4px;
+  font-size: 13px;
+  overflow: hidden;
+  white-space: nowrap;
+  /* Отключить проверку орфографии для удаления красных подчеркиваний */
+  -webkit-spellcheck: false;
+  -moz-spellcheck: false;
+  -ms-spellcheck: false;
 }
 
 .exam-text-area {
   width: 100px;
   min-height: 20px;
-  max-height: 20px;
+  max-height: 500px;
   padding: 4px 6px;
   border: 1px solid #e0e0e0;
   border-radius: 4px;
-  background: #f8f9fa;
   position: relative;
   display: flex;
   align-items: center;
@@ -168,7 +180,7 @@
 .text-area {
   width: 100%;
   min-height: 20px;
-  max-height: 40px;
+  max-height: 500px;
   padding: 0 12px;
   border: 1px solid #e0e0e0;
   border-radius: 4px;
@@ -177,15 +189,127 @@
   display: flex;
   align-items: flex-start;
   overflow: hidden;
+  flex: 1;
+  /* Отключить проверку орфографии для удаления красных подчеркиваний */
+  -webkit-spellcheck: false;
+  -moz-spellcheck: false;
+  -ms-spellcheck: false;
+
+}
+
+/* Удалить цвет фона только из секции опроса пациента */
+.patient-info-survey .section:has(.field-group) .text-area,
+.patient-info-survey .section:has(.examination-row) .text-area,
+.patient-info-survey .section:has(.examination-grid) .text-area {
+  background: transparent;
+}
+
+.patient-info-survey .section:has(.field-group) .exam-text-area,
+.patient-info-survey .section:has(.examination-row) .exam-text-area,
+.patient-info-survey .section:has(.examination-grid) .exam-text-area {
+  background: transparent;
+}
+
+/* Удалить цвет фона из секции "Предварительное заключение" */
+.patient-info-survey .section:nth-of-type(2) .text-area,
+.patient-info-survey .section:has([data-placeholder*="диагноз"]) .text-area {
+  background: transparent;
+}
+
+/* Стили для заключения диагноза */
+.diagnosis-conclusion {
+  padding: 16px;
+  border: 1px solid #e0e0e0;
+  border-radius: 4px;
+  background: white;
+  font-size: 14px;
+  color: #333;
+}
+
+.diagnosis-category {
+  margin-bottom: 16px;
+}
+
+.diagnosis-category:last-of-type {
+  margin-bottom: 0;
+}
+
+.category-title {
+  font-size: 14px;
+  font-weight: 600;
+  color: #333;
+  margin-bottom: 8px;
+  margin-top: 0;
+}
+
+.diagnosis-list {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.diagnosis-entry {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  color: #333;
+  line-height: 1.4;
+}
+
+.diagnosis-code {
+  font-weight: normal;
+  color: #333;
+  font-size: 14px;
+}
+
+.diagnosis-name {
+  font-weight: normal;
+  color: #333;
+  font-size: 14px;
+}
+
+.diagnosis-placeholder {
+  color: #999;
+  font-style: italic;
+  font-size: 14px;
 }
 
 .placeholder {
   color: #999;
   font-size: 14px;
   font-style: normal;
-} 
+}
 
 .section.patient-info-section.info {
   margin-top: -28px;
   border-top: none;
+}
+
+/* Стили для информационных полей с защищенными данными */
+.info-item .template-protected {
+  display: inline-block;
+  margin-left: 4px;
+  min-width: 150px;
+}
+
+/* Стили для защищенных полей в секции информации о пациенте */
+.info-item .value.editable {
+  display: inline;
+  cursor: pointer;
+  padding: 2px 4px;
+  border-radius: 2px;
+  transition: background-color 0.2s ease;
+}
+
+.info-item .value.editable[data-protected="true"] {
+  padding: 2px 6px;
+  font-weight: 500;
+  color: #495057;
+}
+
+/* Отключить hover эффекты для секции информации о пациенте */
+.info-item .value.editable:hover {
+  border: none !important;
+  background-color: transparent !important;
 }
